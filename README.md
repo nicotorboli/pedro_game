@@ -17,7 +17,7 @@ Proyecto de la materia Introducción al Desarrollo de Videojuegos (UNQ).
 
 ## Estado
 
-Definición y planificación terminadas. **Todavía no hay código**: el próximo paso es el Paso 0 del [plan de implementación](docs/plan_implementacion.md).
+**Paso 0 terminado**: el proyecto arranca y el game loop mide el Delta T. El próximo es el Paso 1 (la baraja) del [plan de implementación](docs/plan_implementacion.md).
 
 ## Estructura
 
@@ -27,4 +27,21 @@ Definición y planificación terminadas. **Todavía no hay código**: el próxim
 
 ## Cómo ejecutarlo
 
-Se completa en el Paso 0, cuando exista el proyecto.
+Requiere [Node.js](https://nodejs.org) 20 o superior.
+
+```bash
+npm install      # la primera vez
+npm run dev      # abre el juego en el navegador
+```
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo con recarga automática |
+| `npm test` | Corre los tests una vez |
+| `npm run test:watch` | Los corre y se queda mirando los cambios |
+| `npm run typecheck` | Verifica los tipos sin generar archivos |
+| `npm run build` | Typecheck + build de producción en `dist/` |
+
+## Tecnología
+
+TypeScript + Canvas 2D, sin framework de juego — el game loop y el Delta T están escritos a mano porque son justo lo que la materia evalúa. Vite para desarrollo, Vitest para tests. El porqué completo está en [decisión de motor](docs/decision_motor.md).
