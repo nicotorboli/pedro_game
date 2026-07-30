@@ -17,7 +17,7 @@ Proyecto de la materia Introducción al Desarrollo de Videojuegos (UNQ).
 
 ## Estado
 
-**Paso 0 terminado**: el proyecto arranca y el game loop mide el Delta T. El próximo es el Paso 1 (la baraja) del [plan de implementación](docs/plan_implementacion.md).
+**Paso 1 terminado**: el game loop mide el Delta T y la baraja de 40 cartas existe y se mezcla. El próximo es el Paso 2 (la primera carta en pantalla) del [plan de implementación](docs/plan_implementacion.md).
 
 ## Estructura
 
