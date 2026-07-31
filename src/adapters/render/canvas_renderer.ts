@@ -1,10 +1,3 @@
-export type EstiloDeDiagnostico = {
-  readonly color: string;
-  readonly fuente: string;
-  readonly margen: number;
-  readonly altoDeLinea: number;
-};
-
 /**
  * Todo lo que sabe de Canvas vive acá dentro.
  *
@@ -38,3 +31,10 @@ export class CanvasRenderer {
     this.context.fillText(`delta t  ${(deltaT * 1000).toFixed(2)} ms`, margen, margen + altoDeLinea);
   }
 }
+
+export type EstiloDeDiagnostico = {
+  readonly color: string;
+  readonly fuente: string;
+  readonly margen: number;
+  readonly altoDeLinea: number;
+};

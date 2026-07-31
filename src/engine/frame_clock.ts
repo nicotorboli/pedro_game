@@ -1,11 +1,3 @@
-/** Lo que mide el reloj en cada frame: cuánto tiempo pasó y a qué ritmo vamos. */
-export type Tick = {
-  /** Segundos transcurridos desde el frame anterior. */
-  readonly deltaT: number;
-  /** Frames por segundo, promediados sobre los últimos frames. */
-  readonly fps: number;
-};
-
 /**
  * Calcula el delta t y los FPS a partir de marcas de tiempo.
  *
@@ -59,3 +51,11 @@ export class FrameClock {
     return this.muestrasDeDeltaT.length / segundosDeLaVentana;
   }
 }
+
+/** Lo que mide el reloj en cada frame: cuánto tiempo pasó y a qué ritmo vamos. */
+export type Tick = {
+  /** Segundos transcurridos desde el frame anterior. */
+  readonly deltaT: number;
+  /** Frames por segundo, promediados sobre los últimos frames. */
+  readonly fps: number;
+};

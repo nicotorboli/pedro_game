@@ -2,35 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { FrameClock } from '../../src/engine/frame_clock';
 import { GameLoop, type PlanificadorDeFrames } from '../../src/engine/game_loop';
 
-/**
- * Reemplaza a `requestAnimationFrame` en los tests: en vez de esperar al
- * navegador, guarda el frame pendiente y lo dispara cuando el test lo pide.
- */
-class PlanificadorDeFramesFalso {
-  private readonly framesPendientes: ((tiempoActualMs: number) => void)[] = [];
-
-  readonly planificar: PlanificadorDeFrames = (alLlegarElFrame) => {
-    this.framesPendientes.push(alLlegarElFrame);
-  };
-
-  get cantidadDeFramesPendientes(): number {
-    return this.framesPendientes.length;
-  }
-
-  dispararUnFrame(tiempoActualMs: number): void {
-    const proximoFrame = this.framesPendientes.shift();
-    if (proximoFrame === undefined) throw new Error('No había ningún frame pendiente');
-
-    proximoFrame(tiempoActualMs);
-  }
-}
-
-function unGameLoop(planificadorDeFramesFalso: PlanificadorDeFramesFalso, ticksRecibidos: number[]): GameLoop {
-  return new GameLoop(new FrameClock(0.1, 30), planificadorDeFramesFalso.planificar, (tick) =>
-    ticksRecibidos.push(tick.deltaT),
-  );
-}
-
 describe('GameLoop', () => {
   it('test_no_pide_frames_hasta_que_lo_arrancan', () => {
     const planificadorDeFramesFalso = new PlanificadorDeFramesFalso();
@@ -87,3 +58,32 @@ describe('GameLoop', () => {
     expect(planificadorDeFramesFalso.cantidadDeFramesPendientes).toBe(1);
   });
 });
+
+function unGameLoop(planificadorDeFramesFalso: PlanificadorDeFramesFalso, ticksRecibidos: number[]): GameLoop {
+  return new GameLoop(new FrameClock(0.1, 30), planificadorDeFramesFalso.planificar, (tick) =>
+    ticksRecibidos.push(tick.deltaT),
+  );
+}
+
+/**
+ * Reemplaza a `requestAnimationFrame` en los tests: en vez de esperar al
+ * navegador, guarda el frame pendiente y lo dispara cuando el test lo pide.
+ */
+class PlanificadorDeFramesFalso {
+  private readonly framesPendientes: ((tiempoActualMs: number) => void)[] = [];
+
+  readonly planificar: PlanificadorDeFrames = (alLlegarElFrame) => {
+    this.framesPendientes.push(alLlegarElFrame);
+  };
+
+  get cantidadDeFramesPendientes(): number {
+    return this.framesPendientes.length;
+  }
+
+  dispararUnFrame(tiempoActualMs: number): void {
+    const proximoFrame = this.framesPendientes.shift();
+    if (proximoFrame === undefined) throw new Error('No había ningún frame pendiente');
+
+    proximoFrame(tiempoActualMs);
+  }
+}

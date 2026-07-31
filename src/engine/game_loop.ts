@@ -1,15 +1,6 @@
 import type { FrameClock, Tick } from './frame_clock';
 
 /**
- * Quién avisa cuándo dibujar el próximo frame.
- *
- * En el navegador es `requestAnimationFrame`, pero el loop no lo nombra: lo
- * recibe inyectado. Así `engine/` no depende de una API del navegador y el
- * test puede pasarle un planificador falso que dispara frames a mano.
- */
-export type PlanificadorDeFrames = (alLlegarElFrame: (tiempoActualMs: number) => void) => void;
-
-/**
  * El game loop: pide frames, mide el tiempo y avisa qué pasó.
  *
  * No dibuja ni sabe qué se dibuja. Solo entrega un `Tick` a quien lo escuche.
@@ -45,3 +36,12 @@ export class GameLoop {
     this.pedirProximoFrame();
   }
 }
+
+/**
+ * Quién avisa cuándo dibujar el próximo frame.
+ *
+ * En el navegador es `requestAnimationFrame`, pero el loop no lo nombra: lo
+ * recibe inyectado. Así `engine/` no depende de una API del navegador y el
+ * test puede pasarle un planificador falso que dispara frames a mano.
+ */
+export type PlanificadorDeFrames = (alLlegarElFrame: (tiempoActualMs: number) => void) => void;

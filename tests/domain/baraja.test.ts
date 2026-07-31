@@ -4,23 +4,6 @@ import { Baraja } from '../../src/domain/baraja';
 import type { Carta } from '../../src/domain/carta';
 import { PALOS } from '../../src/domain/palo';
 
-/**
- * Azar determinista para los tests: la misma semilla da siempre la misma
- * secuencia, así "mezclar" deja de ser impredecible y se puede afirmar sobre él.
- */
-function azarConSemilla(semilla: number): Azar {
-  let estado = semilla;
-
-  return () => {
-    estado = (estado * 1664525 + 1013904223) % 2 ** 32;
-    return estado / 2 ** 32;
-  };
-}
-
-function nombresDe(cartas: readonly Carta[]): string[] {
-  return cartas.map((carta) => carta.toString());
-}
-
 describe('Baraja', () => {
   it('test_baraja_tiene_40_cartas', () => {
     expect(Baraja.completa().cantidad).toBe(40);
@@ -83,3 +66,20 @@ describe('Baraja', () => {
     expect(nombresDe(mezclada.cartas)).not.toEqual(nombresDe(Baraja.completa().cartas));
   });
 });
+
+/**
+ * Azar determinista para los tests: la misma semilla da siempre la misma
+ * secuencia, así "mezclar" deja de ser impredecible y se puede afirmar sobre él.
+ */
+function azarConSemilla(semilla: number): Azar {
+  let estado = semilla;
+
+  return () => {
+    estado = (estado * 1664525 + 1013904223) % 2 ** 32;
+    return estado / 2 ** 32;
+  };
+}
+
+function nombresDe(cartas: readonly Carta[]): string[] {
+  return cartas.map((carta) => carta.toString());
+}

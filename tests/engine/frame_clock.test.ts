@@ -1,25 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FrameClock } from '../../src/engine/frame_clock';
 
-const DELTA_T_MAXIMO_SEGUNDOS = 0.1;
-const FRAMES_PARA_PROMEDIAR_FPS = 30;
-const MS_POR_FRAME_A_60_FPS = 1000 / 60;
-
-function unFrameClock(): FrameClock {
-  return new FrameClock(DELTA_T_MAXIMO_SEGUNDOS, FRAMES_PARA_PROMEDIAR_FPS);
-}
-
-/** Simula `cantidadDeFrames` frames seguidos y devuelve la medición del último. */
-function correrFramesParejos(frameClock: FrameClock, cantidadDeFrames: number, msPorFrame: number, desdeMs = 0) {
-  let ultimoTick = frameClock.avanzar(desdeMs);
-
-  for (let frame = 1; frame <= cantidadDeFrames; frame++) {
-    ultimoTick = frameClock.avanzar(desdeMs + frame * msPorFrame);
-  }
-
-  return ultimoTick;
-}
-
 describe('FrameClock', () => {
   it('test_primer_frame_tiene_delta_t_cero', () => {
     expect(unFrameClock().avanzar(1000).deltaT).toBe(0);
@@ -77,3 +58,22 @@ describe('FrameClock', () => {
     expect(tick.fps).toBeCloseTo(60, 1);
   });
 });
+
+const DELTA_T_MAXIMO_SEGUNDOS = 0.1;
+const FRAMES_PARA_PROMEDIAR_FPS = 30;
+const MS_POR_FRAME_A_60_FPS = 1000 / 60;
+
+function unFrameClock(): FrameClock {
+  return new FrameClock(DELTA_T_MAXIMO_SEGUNDOS, FRAMES_PARA_PROMEDIAR_FPS);
+}
+
+/** Simula `cantidadDeFrames` frames seguidos y devuelve la medición del último. */
+function correrFramesParejos(frameClock: FrameClock, cantidadDeFrames: number, msPorFrame: number, desdeMs = 0) {
+  let ultimoTick = frameClock.avanzar(desdeMs);
+
+  for (let frame = 1; frame <= cantidadDeFrames; frame++) {
+    ultimoTick = frameClock.avanzar(desdeMs + frame * msPorFrame);
+  }
+
+  return ultimoTick;
+}

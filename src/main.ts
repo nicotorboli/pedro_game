@@ -10,20 +10,6 @@ import { GameLoop } from './engine/game_loop';
 
 /** El pegamento: arma las piezas, las conecta y arranca. Nada más. */
 
-function obtenerContextoDelCanvas(idDelCanvas: string): CanvasRenderingContext2D {
-  const canvas = document.getElementById(idDelCanvas);
-  if (!(canvas instanceof HTMLCanvasElement)) {
-    throw new Error(`No hay un <canvas> con id "${idDelCanvas}" en el HTML`);
-  }
-
-  const context = canvas.getContext('2d');
-  if (context === null) {
-    throw new Error('El navegador no devolvió un contexto 2D');
-  }
-
-  return context;
-}
-
 function arrancarElJuego(): void {
   const canvasRenderer = new CanvasRenderer(
     obtenerContextoDelCanvas('pantalla'),
@@ -38,6 +24,20 @@ function arrancarElJuego(): void {
   });
 
   gameLoop.arrancar();
+}
+
+function obtenerContextoDelCanvas(idDelCanvas: string): CanvasRenderingContext2D {
+  const canvas = document.getElementById(idDelCanvas);
+  if (!(canvas instanceof HTMLCanvasElement)) {
+    throw new Error(`No hay un <canvas> con id "${idDelCanvas}" en el HTML`);
+  }
+
+  const context = canvas.getContext('2d');
+  if (context === null) {
+    throw new Error('El navegador no devolvió un contexto 2D');
+  }
+
+  return context;
 }
 
 arrancarElJuego();
