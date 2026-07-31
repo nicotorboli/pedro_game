@@ -31,10 +31,10 @@ Proyecto con Vite + TypeScript + Vitest. Estructura de carpetas de [arquitectura
 - *Unidad 1 · TP n° 3*
 
 ## Paso 1 · La baraja
-Dominio puro, sin nada en pantalla: `Carta`, `Palo`, valores, la excepción de la sota de oro, construir las 40 cartas, mezclar.
+Dominio puro, sin nada en pantalla: `Carta`, `Palo`, valores, la excepción de la sota de oro, construir las 48 cartas, mezclar.
 
 - **Ves:** tests verdes (todavía nada en pantalla — es el único paso así).
-- **Verifica:** `test_sota_de_oro_vale_cero`, `test_baraja_tiene_40_cartas`, `test_valor_total_de_la_baraja_es_234`.
+- **Verifica:** `test_sota_de_oro_vale_cero`, `test_baraja_tiene_48_cartas`, `test_valor_total_de_la_baraja_es_302`.
 - *Empieza el núcleo puro*
 
 ## Paso 2 · La primera carta en pantalla 🎨
@@ -115,7 +115,7 @@ Generalizar la mesa y el reparto.
 # Parte 3 · Que se vea y se escuche
 
 ## Paso 13 · Arte de la baraja 🎨
-Reemplazar los placeholders por sprites reales de la baraja española: los 40 frentes y el dorso.
+Reemplazar los placeholders por sprites reales de la baraja española: los 48 frentes y el dorso.
 
 - **Ves:** el juego con cartas de verdad.
 - **Verifica:** se leen bien en el tamaño real de la mesa.

@@ -4,38 +4,52 @@ import { Baraja } from '../../src/domain/baraja';
 import type { Carta } from '../../src/domain/carta';
 import { PALOS } from '../../src/domain/palo';
 
+const CARTAS_DE_LA_BARAJA = 48;
+
+/** 78 por palo × 4 = 312, menos 10 porque la sota de oro vale 0. */
+const VALOR_TOTAL_DE_LA_BARAJA = 302;
+
 describe('Baraja', () => {
-  it('test_baraja_tiene_40_cartas', () => {
-    expect(Baraja.completa().cantidad).toBe(40);
+  it('test_baraja_tiene_48_cartas', () => {
+    expect(Baraja.completa().cantidad).toBe(CARTAS_DE_LA_BARAJA);
   });
 
   it('test_baraja_no_tiene_cartas_repetidas', () => {
     const nombres = nombresDe(Baraja.completa().cartas);
 
-    expect(new Set(nombres).size).toBe(40);
+    expect(new Set(nombres).size).toBe(CARTAS_DE_LA_BARAJA);
   });
 
-  it('test_baraja_tiene_diez_cartas_por_palo', () => {
+  it('test_baraja_tiene_doce_cartas_por_palo', () => {
     const cartas = Baraja.completa().cartas;
 
     for (const palo of PALOS) {
-      expect(cartas.filter((carta) => carta.palo === palo)).toHaveLength(10);
+      expect(cartas.filter((carta) => carta.palo === palo)).toHaveLength(12);
     }
   });
 
-  it('test_valor_total_de_la_baraja_es_234', () => {
-    expect(Baraja.completa().valorTotal).toBe(234);
+  it('test_baraja_incluye_el_ocho_y_el_nueve_de_cada_palo', () => {
+    const cartas = Baraja.completa().cartas;
+
+    for (const palo of PALOS) {
+      expect(cartas.filter((carta) => carta.numero === 8 && carta.palo === palo)).toHaveLength(1);
+      expect(cartas.filter((carta) => carta.numero === 9 && carta.palo === palo)).toHaveLength(1);
+    }
+  });
+
+  it('test_valor_total_de_la_baraja_es_302', () => {
+    expect(Baraja.completa().valorTotal).toBe(VALOR_TOTAL_DE_LA_BARAJA);
   });
 
   it('test_mezclar_no_pierde_ni_duplica_cartas', () => {
     const mezclada = Baraja.completa().mezclada(azarConSemilla(7));
 
-    expect(mezclada.cantidad).toBe(40);
+    expect(mezclada.cantidad).toBe(CARTAS_DE_LA_BARAJA);
     expect(nombresDe(mezclada.cartas).sort()).toEqual(nombresDe(Baraja.completa().cartas).sort());
   });
 
   it('test_mezclar_conserva_el_valor_total', () => {
-    expect(Baraja.completa().mezclada(azarConSemilla(7)).valorTotal).toBe(234);
+    expect(Baraja.completa().mezclada(azarConSemilla(7)).valorTotal).toBe(VALOR_TOTAL_DE_LA_BARAJA);
   });
 
   it('test_mezclar_no_modifica_la_baraja_original', () => {

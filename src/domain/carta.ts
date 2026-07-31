@@ -4,8 +4,8 @@ export const SOTA = 10;
 export const CABALLO = 11;
 export const REY = 12;
 
-/** Los diez números de cada palo: as a 7, sota, caballo y rey. No hay 8 ni 9. */
-export const NUMEROS = [1, 2, 3, 4, 5, 6, 7, SOTA, CABALLO, REY] as const;
+/** Los doce números de cada palo: as a 9, sota, caballo y rey. */
+export const NUMEROS = [1, 2, 3, 4, 5, 6, 7, 8, 9, SOTA, CABALLO, REY] as const;
 
 export type Numero = (typeof NUMEROS)[number];
 

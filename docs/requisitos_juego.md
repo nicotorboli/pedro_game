@@ -2,7 +2,7 @@
 
 ## Descripción general
 
-**Pedro** es un juego de cartas por turnos con **información oculta**, para 2 a 4 jugadores, con baraja española de 40 cartas. Cada jugador tiene 4 cartas boca abajo y **conoce solo 2 de las suyas**. Gana quien termine con la menor suma de puntos.
+**Pedro** es un juego de cartas por turnos con **información oculta**, para 2 a 4 jugadores, con baraja española de 48 cartas. Cada jugador tiene 4 cartas boca abajo y **conoce solo 2 de las suyas**. Gana quien termine con la menor suma de puntos.
 
 Pertenece a la familia de juegos tipo *Cabo* / *Golf*. La tensión del juego no está en la habilidad motriz sino en la **memoria y el riesgo**: cambiás una carta que no conocés apostando a que la nueva sea más baja, y tratás de recordar qué carta tiene cada uno.
 
@@ -17,17 +17,17 @@ Pertenece a la familia de juegos tipo *Cabo* / *Golf*. La tensión del juego no 
 
 ### Valores de las cartas
 
-Baraja española de 40 cartas (oro, copa, espada, basto), sin comodines.
+Baraja española de 48 cartas (oro, copa, espada, basto), sin comodines. **Se juega con la versión que incluye el 8 y el 9**, así que cada palo tiene doce cartas.
 
 | Carta | Valor |
 | --- | --- |
-| As a 7 | Su número (as = 1) |
+| As a 9 | Su número (as = 1) |
 | Sota (10) | 10 |
 | Caballo (11) | 11 |
 | Rey (12) | 12 |
 | **Sota de oro** | **0** (excepción) |
 
-> **Invariante para tests:** la suma de valores de la baraja completa es **234** (61 por palo × 4, menos 10 por la sota de oro). Sirve como test de que la baraja se construye bien.
+> **Invariante para tests:** la suma de valores de la baraja completa es **302** (78 por palo × 4 = 312, menos 10 por la sota de oro). Sirve como test de que la baraja se construye bien.
 
 ### Preparación
 

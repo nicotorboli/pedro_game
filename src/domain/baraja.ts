@@ -3,7 +3,7 @@ import { Carta, NUMEROS } from './carta';
 import { PALOS } from './palo';
 
 /**
- * Las 40 cartas de la baraja española.
+ * Las 48 cartas de la baraja española.
  *
  * Es inmutable: mezclar no reordena esta baraja, devuelve otra. Así una
  * baraja nunca cambia debajo de quien la esté leyendo, que es la clase de bug
@@ -13,7 +13,7 @@ import { PALOS } from './palo';
 export class Baraja {
   private constructor(readonly cartas: readonly Carta[]) {}
 
-  /** Las 40 cartas en orden, sin mezclar: los diez números de cada palo. */
+  /** Las 48 cartas en orden, sin mezclar: los doce números de cada palo. */
   static completa(): Baraja {
     const cartas = PALOS.flatMap((palo) => NUMEROS.map((numero) => new Carta(numero, palo)));
 
@@ -24,7 +24,7 @@ export class Baraja {
     return this.cartas.length;
   }
 
-  /** La suma de todas las cartas. En la baraja completa da 234, y eso se testea. */
+  /** La suma de todas las cartas. En la baraja completa da 302, y eso se testea. */
   get valorTotal(): number {
     return this.cartas.reduce((suma, carta) => suma + carta.valor, 0);
   }

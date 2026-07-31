@@ -1,6 +1,6 @@
 # pedro_game
 
-**Pedro** es un juego de cartas por turnos con información oculta, para 2 a 4 jugadores, con baraja española de 40 cartas. Cada jugador tiene 4 cartas y conoce solo 2 de las suyas. Gana quien termine con la menor suma de puntos.
+**Pedro** es un juego de cartas por turnos con información oculta, para 2 a 4 jugadores, con baraja española de 48 cartas. Cada jugador tiene 4 cartas y conoce solo 2 de las suyas. Gana quien termine con la menor suma de puntos.
 
 Proyecto de la materia Introducción al Desarrollo de Videojuegos (UNQ).
 
@@ -17,7 +17,7 @@ Proyecto de la materia Introducción al Desarrollo de Videojuegos (UNQ).
 
 ## Estado
 
-**Paso 1 terminado**: el game loop mide el Delta T y la baraja de 40 cartas existe y se mezcla. El próximo es el Paso 2 (la primera carta en pantalla) del [plan de implementación](docs/plan_implementacion.md).
+**Paso 1 terminado**: el game loop mide el Delta T y la baraja de 48 cartas existe y se mezcla. El próximo es el Paso 2 (la primera carta en pantalla) del [plan de implementación](docs/plan_implementacion.md).
 
 ## Estructura
 
