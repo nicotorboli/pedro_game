@@ -9,14 +9,17 @@ Complementan las convenciones generales. Acá van solo las propias de este proye
 Arriba va lo que el archivo *es*: la clase o la función principal. Abajo van los detalles que la sostienen, en el orden en que se los usa:
 
 1. Imports
-2. La clase o función principal
-3. Los helpers que llama, cada uno debajo de quien lo usa
-4. Tipos auxiliares y constantes del módulo
-5. En `main.ts`, la invocación final
+2. **Constantes del módulo** — única excepción a la regla, van arriba de todo
+3. La clase o función principal
+4. Los helpers que llama, cada uno debajo de quien lo usa
+5. Tipos auxiliares
+6. En `main.ts`, la invocación final
 
-Ejemplos en el repo: `src/main.ts` (`arrancarElJuego` arriba, `obtenerContextoDelCanvas` abajo), `src/domain/carta.ts` (`Carta` arriba, `SOTA`/`NUMEROS` abajo), `src/engine/game_loop.ts` (`GameLoop` arriba, el tipo `PlanificadorDeFrames` abajo).
+**Las constantes son la excepción y van arriba**, junto con el tipo que derive de ellas si lo hay. Se buscan y se ajustan, no se leen como parte del relato del archivo; tenerlas siempre en el mismo lugar vale más que la coherencia con el resto de la regla. Ejemplo: `src/domain/carta.ts` abre con `SOTA`, `NUMEROS` y `Numero`, y después viene `Carta`.
 
-**En los tests, igual:** primero el `describe` con los casos, los helpers y las constantes al final. Quien abre el test quiere ver qué se verifica, no cómo se arma el andamio.
+Ejemplos en el repo: `src/main.ts` (`arrancarElJuego` arriba, `obtenerContextoDelCanvas` abajo), `src/engine/game_loop.ts` (`GameLoop` arriba, el tipo `PlanificadorDeFrames` abajo).
+
+**En los tests, igual:** las constantes arriba, después el `describe` con los casos, y los helpers al final. Quien abre el test quiere ver qué se verifica, no cómo se arma el andamio.
 
 Funciona en TypeScript porque las declaraciones de funciones se izan, los tipos se borran en compilación y los cuerpos de clases y de `it()` se evalúan después de cargar el módulo.
 

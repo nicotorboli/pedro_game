@@ -1,5 +1,14 @@
 import type { Palo } from './palo';
 
+export const SOTA = 10;
+export const CABALLO = 11;
+export const REY = 12;
+
+/** Los diez números de cada palo: as a 7, sota, caballo y rey. No hay 8 ni 9. */
+export const NUMEROS = [1, 2, 3, 4, 5, 6, 7, SOTA, CABALLO, REY] as const;
+
+export type Numero = (typeof NUMEROS)[number];
+
 /** Una carta de la baraja. Es un valor: se crea y no cambia nunca más. */
 export class Carta {
   constructor(
@@ -32,12 +41,3 @@ export class Carta {
     return `${this.numero} de ${this.palo}`;
   }
 }
-
-export const SOTA = 10;
-export const CABALLO = 11;
-export const REY = 12;
-
-/** Los diez números de cada palo: as a 7, sota, caballo y rey. No hay 8 ni 9. */
-export const NUMEROS = [1, 2, 3, 4, 5, 6, 7, SOTA, CABALLO, REY] as const;
-
-export type Numero = (typeof NUMEROS)[number];
