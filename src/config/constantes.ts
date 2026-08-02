@@ -72,4 +72,14 @@ export const MESA = {
 export const REPARTO = {
   cantidadDeJugadores: 2,
   cartasPorJugador: 4,
+  cartasQueSeMiran: 2,
 } as const;
+
+/**
+ * Quién está sentado frente a la pantalla.
+ *
+ * Es lo único que decide qué vista se dibuja. Con multijugador local por
+ * turnos esto va a cambiar entre jugadas; con online, cada cliente tiene el
+ * suyo. Hoy es fijo.
+ */
+export const JUGADOR_PROPIO = 0;

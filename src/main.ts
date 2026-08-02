@@ -6,12 +6,14 @@ import {
   DELTA_T_MAXIMO_SEGUNDOS,
   ESTILO_DE_DIAGNOSTICO,
   FRAMES_PARA_PROMEDIAR_FPS,
+  JUGADOR_PROPIO,
   MESA,
   PANTALLA,
   REPARTO,
 } from './config/constantes';
 import { Baraja } from './domain/baraja';
 import { GameState } from './domain/game_state';
+import { VistaDeLaMesa } from './domain/vista_de_la_mesa';
 import { FrameClock } from './engine/frame_clock';
 import { GameLoop } from './engine/game_loop';
 
@@ -24,11 +26,11 @@ function arrancarElJuego(): void {
   const mesaRenderer = new MesaRenderer(new CartaRenderer(context, CARTA), MESA);
   const frameClock = new FrameClock(DELTA_T_MAXIMO_SEGUNDOS, FRAMES_PARA_PROMEDIAR_FPS);
 
-  const gameState = repartirLaRonda();
+  const vistaDeLaMesa = VistaDeLaMesa.para(repartirLaRonda(), JUGADOR_PROPIO);
 
   const gameLoop = new GameLoop(frameClock, (alLlegarElFrame) => requestAnimationFrame(alLlegarElFrame), (tick) => {
     canvasRenderer.limpiar();
-    mesaRenderer.dibujar(gameState, context.canvas.width, context.canvas.height);
+    mesaRenderer.dibujar(vistaDeLaMesa, context.canvas.width, context.canvas.height);
     canvasRenderer.dibujarDiagnostico(tick.fps, tick.deltaT);
   });
 
@@ -56,7 +58,7 @@ function obtenerContextoDelCanvas(idDelCanvas: string): CanvasRenderingContext2D
 function repartirLaRonda(): GameState {
   const baraja = Baraja.completa().mezclada(Math.random);
 
-  return GameState.repartir(baraja, REPARTO.cantidadDeJugadores, REPARTO.cartasPorJugador);
+  return GameState.repartir(baraja, REPARTO);
 }
 
 arrancarElJuego();

@@ -44,7 +44,7 @@ graph TD
     engine["<b>engine/</b><br/>FrameClock · GameLoop"]
     render["<b>adapters/render/</b><br/>CanvasRenderer · CartaRenderer<br/>MesaRenderer"]
     config["<b>config/</b><br/>constantes"]
-    domain["<b>domain/</b><br/>Carta · Baraja · Palo · Azar<br/>Jugador · GameState"]
+    domain["<b>domain/</b><br/>Carta · Baraja · Palo · Azar<br/>Jugador · GameState · VistaDeLaMesa"]
 
     actions["<b>actions/</b><br/><i>vacío</i>"]
     input["<b>adapters/input/</b><br/><i>vacío</i>"]
@@ -62,15 +62,14 @@ graph TD
 
 ### Qué se lee acá
 
-**A `domain/` le entran flechas y no le sale ninguna.** `MesaRenderer` lee el `GameState` para saber
-qué hay en la mesa, `CartaRenderer` lee `Carta` y `Palo` para saber qué forma dibujar, y `main`
-reparte la ronda. Ninguna de las tres cosas es una grieta: la dependencia va en un solo sentido,
-hacia adentro. La grieta sería una flecha saliendo de `domain/`, y esa es la que hay que mirar en
-cada paso.
+**A `domain/` le entran flechas y no le sale ninguna.** `MesaRenderer` lee la `VistaDeLaMesa`,
+`CartaRenderer` lee `Carta` y `Palo` para saber qué forma dibujar, y `main` reparte la ronda.
+Ninguna de las tres cosas es una grieta: la dependencia va en un solo sentido, hacia adentro. La
+grieta sería una flecha saliendo de `domain/`, y esa es la que hay que mirar en cada paso.
 
-**`domain/` ya manda lo que se ve.** Desde el paso 3 la pantalla no dibuja datos inventados: dibuja
-el `GameState`. Ese es el momento en que la arquitectura empieza a pagar — `Math.random` entra una
-sola vez, en `main`, y las reglas del reparto se testean sin abrir una ventana.
+**`domain/` ya manda lo que se ve, y decide cuánto se ve.** Desde el paso 3 la pantalla dibuja el
+estado en vez de datos inventados; desde el paso 4 dibuja una **vista censurada** de ese estado. El
+renderer no recibe el `GameState`, así que no puede filtrar mal lo que nunca le llegó.
 
 **Todas las flechas salen de `main.ts`, salvo una.** `adapters/render/` → `domain/` es la excepción,
 y es la que la regla permite: el que dibuja necesita saber qué está dibujando. Lo que sigue sin
@@ -131,15 +130,42 @@ classDiagram
     class Jugador {
         +JugadorId id
         +readonly Carta[] mano
+        +ReadonlySet~number~ posicionesConocidas
         +number cantidadDeCartas
+        +conoce(posicion) boolean
     }
 
     class GameState {
         +readonly Jugador[] jugadores
         +Baraja mazo
         +readonly Carta[] pozo
-        +repartir(Baraja, jugadores, cartasPorJugador)$ GameState
+        +repartir(Baraja, Reparto)$ GameState
         +Carta cartaDeArribaDelPozo
+    }
+
+    class Reparto {
+        <<type>>
+        cantidadDeJugadores · cartasPorJugador
+        cartasQueSeMiran
+    }
+
+    class VistaDeLaMesa {
+        +JugadorId jugadorQueMira
+        +readonly ManoVisible[] manos
+        +number cartasEnElMazo
+        +Carta cartaDeArribaDelPozo
+        +para(GameState, JugadorId)$ VistaDeLaMesa
+    }
+
+    class ManoVisible {
+        <<type>>
+        +JugadorId jugadorId
+        +readonly CartaVisible[] cartas
+    }
+
+    class CartaVisible {
+        <<type>>
+        Carta | undefined
     }
 
     class Azar {
@@ -201,7 +227,7 @@ classDiagram
     class MesaRenderer {
         -CartaRenderer cartaRenderer
         -DisposicionDeLaMesa disposicionDeLaMesa
-        +dibujar(GameState, ancho, alto) void
+        +dibujar(VistaDeLaMesa, ancho, alto) void
     }
 
     class main {
@@ -218,14 +244,19 @@ classDiagram
     GameState o-- "2..4" Jugador : quiénes juegan
     GameState --> Baraja : el mazo central
     GameState o-- Carta : el pozo
+    GameState ..> Reparto : recibe las medidas
     Jugador o-- "4" Carta : la mano
+
+    VistaDeLaMesa ..> GameState : censura
+    VistaDeLaMesa o-- ManoVisible : una por jugador
+    ManoVisible o-- CartaVisible : una por posición
 
     GameLoop --> FrameClock : le pide la medición
     GameLoop ..> PlanificadorDeFrames : recibe inyectado
     FrameClock ..> Tick : devuelve
 
     MesaRenderer --> CartaRenderer : le pide cada carta
-    MesaRenderer ..> GameState : lee qué hay en la mesa
+    MesaRenderer ..> VistaDeLaMesa : lee lo que se puede ver
     CartaRenderer ..> Carta : lee qué dibujar
     CartaRenderer ..> Palo : elige la forma
     CartaRenderer ..> EstiloDeCarta : recibe inyectado
@@ -237,6 +268,7 @@ classDiagram
     main ..> CartaRenderer : arma
     main ..> Baraja : mezcla
     main ..> GameState : reparte la ronda
+    main ..> VistaDeLaMesa : la arma para el jugador propio
 ```
 
 ### Cómo leer el diagrama
@@ -271,6 +303,16 @@ cuánto mide.
 (composición: son parte del estado), pero al mazo lo *tiene* con flecha llena, porque una `Baraja`
 existe por su cuenta — la de `main` es la misma clase antes de repartir.
 
+**`MesaRenderer` no tiene ninguna flecha hacia `GameState`, y eso es el paso 4 entero.** La única
+que sale hacia el estado es la de `VistaDeLaMesa`, que lo *censura*. El renderer recibe
+`CartaVisible`, que es `Carta | undefined`: cuando una carta está tapada, el `undefined` no es una
+marca que haya que respetar, es que la carta no está. Dibujar el dorso deja de ser una regla a
+cumplir y pasa a ser la única opción disponible.
+
+Esa misma flecha es la que después alimenta al bot (paso 17, recibe la vista y por eso no puede
+hacer trampa) y al servidor (paso 18, manda la vista y no el estado). El DTO de red va a derivar de
+`VistaDeLaMesa`, no de `GameState`.
+
 ---
 
 ## Secuencia: cómo pasa un frame
@@ -295,8 +337,9 @@ sequenceDiagram
     Clock-->>Loop: Tick { deltaT, fps }
     Loop->>AlTick: alTick(tick)
     AlTick->>Canvas: limpiar()
-    AlTick->>Mesa: dibujar(gameState, ancho, alto)
-    Mesa->>Cartas: dibujarDorso(x, y) ×9
+    AlTick->>Mesa: dibujar(vistaDeLaMesa, ancho, alto)
+    Mesa->>Cartas: dibujarFrente(carta, x, y) ×2 (las que conozco)
+    Mesa->>Cartas: dibujarDorso(x, y) ×7 (las tapadas y el mazo)
     Mesa->>Cartas: dibujarFrente(cartaDelPozo, x, y)
     AlTick->>Canvas: dibujarDiagnostico(fps, deltaT)
     Loop->>Navegador: pedirProximoFrame()
@@ -308,17 +351,19 @@ El lazo se cierra solo: cada frame pide el siguiente. `detener()` corta la caden
 participante porque es donde se decide el orden de dibujo: fondo, mesa, diagnóstico. Ese orden
 importa —el diagnóstico se dibuja último para que quede encima— y no vive en ningún renderer.
 
-**El `gameState` se reparte una sola vez, antes de arrancar el loop.** No aparece en el diagrama
-porque no pasa nada con él durante el frame: se dibuja y nada más. Cuando existan las jugadas
-(paso 5), acá va a aparecer el `step(estado, acciones, deltaT)` que devuelve el estado siguiente.
+**El `gameState` se reparte una sola vez, antes de arrancar el loop, y la vista se arma ahí mismo.**
+No aparecen en el diagrama porque durante el frame no pasa nada con ellos: se dibujan y nada más.
+Cuando existan las jugadas (paso 5), acá va a aparecer el `step(estado, acciones, deltaT)` que
+devuelve el estado siguiente — y con él, la vista se va a tener que rearmar en cada frame.
 
 **Lo importante es lo que *no* aparece:** `GameLoop` no nombra a `requestAnimationFrame` ni al
 canvas. Recibe un `PlanificadorDeFrames` y una función `alTick`, y quién los llena lo decide `main`.
 Por eso el test le pasa un planificador falso, dispara frames a mano y verifica el loop sin abrir
 un navegador.
 
-Las nueve cartas boca abajo son las dos manos más el mazo. En el paso 4, cuando entre el modelo de
-conocimiento, dos de las de abajo pasan a dibujarse con `dibujarFrente`.
+De las diez cartas de la mesa se ven tres: las dos que el jugador conoce de su mano y la de arriba
+del pozo. Las otras siete —sus dos tapadas, las cuatro del rival y el mazo— salen por
+`dibujarDorso`, y las del rival ni siquiera llegaron al renderer.
 
 ---
 

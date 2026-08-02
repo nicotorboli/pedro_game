@@ -1,5 +1,4 @@
-import type { GameState } from '../../domain/game_state';
-import type { Jugador } from '../../domain/jugador';
+import type { CartaVisible, ManoVisible, VistaDeLaMesa } from '../../domain/vista_de_la_mesa';
 import type { CartaRenderer } from './carta_renderer';
 
 /** Cuántas cartas hay en la fila del centro: el mazo y el pozo. */
@@ -9,9 +8,10 @@ const PILAS_DEL_CENTRO = 2;
  * Acomoda la mesa en tres filas: la mano del rival arriba, el mazo y el pozo
  * en el centro, y la mano propia abajo.
  *
- * Todas las cartas de las manos van boca abajo, incluida la propia. El modelo
- * de conocimiento —qué carta conoce cada jugador— entra en el paso 4; mostrar
- * las cuatro ahora sería dibujar algo que después hay que tapar.
+ * Recibe una `VistaDeLaMesa` y no el `GameState`: las cartas que el jugador no
+ * conoce llegan como `undefined`, así que dibujar un dorso no es una decisión
+ * de este archivo, es la única opción que tiene. No puede filtrar mal lo que
+ * nunca recibió.
  *
  * No dibuja cartas: se las pide a `CartaRenderer`. Acá vive el dónde, allá
  * el cómo.
@@ -22,36 +22,53 @@ export class MesaRenderer {
     private readonly disposicionDeLaMesa: DisposicionDeLaMesa,
   ) {}
 
-  dibujar(gameState: GameState, anchoDeLaPantalla: number, altoDeLaPantalla: number): void {
+  dibujar(vista: VistaDeLaMesa, anchoDeLaPantalla: number, altoDeLaPantalla: number): void {
     const { separacionDelBorde } = this.disposicionDeLaMesa;
 
     const filaDeArriba = separacionDelBorde;
     const filaDelCentro = (altoDeLaPantalla - this.cartaRenderer.alto) / 2;
     const filaDeAbajo = altoDeLaPantalla - this.cartaRenderer.alto - separacionDelBorde;
 
-    gameState.jugadores.forEach((jugador, posicion) => {
-      this.dibujarMano(jugador, anchoDeLaPantalla, posicion === 0 ? filaDeAbajo : filaDeArriba);
-    });
+    for (const mano of vista.manos) {
+      const esLaPropia = mano.jugadorId === vista.jugadorQueMira;
 
-    this.dibujarPilasDelCentro(gameState, anchoDeLaPantalla, filaDelCentro);
+      this.dibujarMano(mano, anchoDeLaPantalla, esLaPropia ? filaDeAbajo : filaDeArriba);
+    }
+
+    this.dibujarPilasDelCentro(vista, anchoDeLaPantalla, filaDelCentro);
   }
 
-  /** Una mano, toda boca abajo, centrada horizontalmente. */
-  private dibujarMano(jugador: Jugador, anchoDeLaPantalla: number, y: number): void {
-    const izquierda = this.izquierdaDeLaFila(jugador.cantidadDeCartas, anchoDeLaPantalla);
+  /** Una mano centrada: cada posición boca arriba si vino carta, tapada si no. */
+  private dibujarMano(mano: ManoVisible, anchoDeLaPantalla: number, y: number): void {
+    const izquierda = this.izquierdaDeLaFila(mano.cartas.length, anchoDeLaPantalla);
 
-    for (let posicion = 0; posicion < jugador.cantidadDeCartas; posicion++) {
-      this.cartaRenderer.dibujarDorso(izquierda + posicion * this.paso, y);
+    mano.cartas.forEach((carta, posicion) => {
+      this.dibujarCartaVisible(carta, izquierda + posicion * this.paso, y);
+    });
+  }
+
+  private dibujarCartaVisible(carta: CartaVisible, x: number, y: number): void {
+    if (carta === undefined) {
+      this.cartaRenderer.dibujarDorso(x, y);
+      return;
     }
+
+    this.cartaRenderer.dibujarFrente(carta, x, y);
   }
 
   /** El mazo central boca abajo y, al lado, la carta de arriba del pozo. */
-  private dibujarPilasDelCentro(gameState: GameState, anchoDeLaPantalla: number, y: number): void {
+  private dibujarPilasDelCentro(
+    vista: VistaDeLaMesa,
+    anchoDeLaPantalla: number,
+    y: number,
+  ): void {
     const izquierda = this.izquierdaDeLaFila(PILAS_DEL_CENTRO, anchoDeLaPantalla);
 
-    this.cartaRenderer.dibujarDorso(izquierda, y);
+    if (vista.cartasEnElMazo > 0) {
+      this.cartaRenderer.dibujarDorso(izquierda, y);
+    }
 
-    const cartaDelPozo = gameState.cartaDeArribaDelPozo;
+    const cartaDelPozo = vista.cartaDeArribaDelPozo;
     if (cartaDelPozo === undefined) return;
 
     this.cartaRenderer.dibujarFrente(cartaDelPozo, izquierda + this.paso, y);

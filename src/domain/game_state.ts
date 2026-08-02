@@ -26,10 +26,21 @@ export class GameState {
   /**
    * El reparto inicial: tantas cartas a cada jugador, el resto al mazo central,
    * y la primera de arriba dada vuelta para arrancar el pozo.
+   *
+   * Cada jugador arranca conociendo las primeras `cartasQueSeMira` de su mano.
+   * Cuáles mira es una elección del jugador que todavía no existe; hasta que
+   * exista, que sean siempre las mismas posiciones no cambia nada del juego.
    */
-  static repartir(baraja: Baraja, cantidadDeJugadores: number, cartasPorJugador: number): GameState {
+  static repartir(baraja: Baraja, reparto: Reparto): GameState {
+    const { cantidadDeJugadores, cartasPorJugador, cartasQueSeMiran } = reparto;
+
     if (cantidadDeJugadores < 1) {
       throw new RangeError(`No se puede repartir para ${cantidadDeJugadores} jugadores`);
+    }
+    if (cartasQueSeMiran > cartasPorJugador) {
+      throw new RangeError(
+        `No se pueden mirar ${cartasQueSeMiran} cartas de una mano de ${cartasPorJugador}`,
+      );
     }
 
     const cartasNecesarias = cantidadDeJugadores * cartasPorJugador + CARTAS_QUE_ARRANCAN_EL_POZO;
@@ -39,7 +50,7 @@ export class GameState {
       );
     }
 
-    const manos = repartirLasManos(baraja, cantidadDeJugadores, cartasPorJugador);
+    const manos = repartirLasManos(baraja, reparto);
     const { tomadas: pozo, resto: mazo } = manos.resto.tomar(CARTAS_QUE_ARRANCAN_EL_POZO);
 
     return new GameState(manos.jugadores, mazo, pozo);
@@ -57,23 +68,31 @@ export class GameState {
  * Ese encadenado es lo que garantiza que no haya cartas repetidas: nadie
  * vuelve a leer la baraja original, cada uno toma de lo que dejó el anterior.
  */
-function repartirLasManos(
-  baraja: Baraja,
-  cantidadDeJugadores: number,
-  cartasPorJugador: number,
-): ManosRepartidas {
+function repartirLasManos(baraja: Baraja, reparto: Reparto): ManosRepartidas {
+  const posicionesConocidas = primerasPosiciones(reparto.cartasQueSeMiran);
   const jugadores: Jugador[] = [];
   let resto = baraja;
 
-  for (let id = 0; id < cantidadDeJugadores; id++) {
-    const toma = resto.tomar(cartasPorJugador);
+  for (let id = 0; id < reparto.cantidadDeJugadores; id++) {
+    const toma = resto.tomar(reparto.cartasPorJugador);
 
-    jugadores.push(new Jugador(id, toma.tomadas));
+    jugadores.push(new Jugador(id, toma.tomadas, posicionesConocidas));
     resto = toma.resto;
   }
 
   return { jugadores, resto };
 }
+
+function primerasPosiciones(cuantas: number): ReadonlySet<number> {
+  return new Set(Array.from({ length: cuantas }, (_, posicion) => posicion));
+}
+
+/** Las medidas del reparto. Vienen de `config/`, el dominio no las decide. */
+export type Reparto = {
+  readonly cantidadDeJugadores: number;
+  readonly cartasPorJugador: number;
+  readonly cartasQueSeMiran: number;
+};
 
 type ManosRepartidas = {
   readonly jugadores: readonly Jugador[];
