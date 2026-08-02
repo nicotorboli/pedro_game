@@ -1,0 +1,432 @@
+<mxfile host="app.diagrams.net" agent="pedro_game" type="device">
+  <diagram name="Paquetes" id="paquetes">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="p_titulo" value="Paquetes: dónde vive cada cosa" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="20" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p_subtitulo" value="Cada caja es una carpeta de &lt;code&gt;src/&lt;/code&gt;. Cada flecha es un &lt;code&gt;import&lt;/code&gt; que existe HOY en el código." style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="60" y="50" width="700" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p_main" value="&lt;b&gt;main.ts&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;arrancarElJuego — el pegamento&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="480" y="110" width="280" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p_engine" value="&lt;b&gt;engine/&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;FrameClock · GameLoop&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="140" y="290" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p_render" value="&lt;b&gt;adapters/render/&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;CanvasRenderer · CartaRenderer&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="480" y="290" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p_config" value="&lt;b&gt;config/&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;constantes&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="820" y="290" width="280" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p_domain" value="&lt;b&gt;domain/&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Carta · Baraja · Palo · Azar&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="140" y="460" width="280" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p_actions" value="&lt;b&gt;actions/&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;&lt;i&gt;vacío — paso 5&lt;/i&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b3b3b3;dashed=1;dashPattern=8 8;fontColor=#999999;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="480" y="460" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p_input" value="&lt;b&gt;adapters/input/&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;&lt;i&gt;vacío — paso 5&lt;/i&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b3b3b3;dashed=1;dashPattern=8 8;fontColor=#999999;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="820" y="460" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p_audio" value="&lt;b&gt;adapters/audio/&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;&lt;i&gt;vacío — paso 15&lt;/i&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b3b3b3;dashed=1;dashPattern=8 8;fontColor=#999999;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="460" width="280" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p_e_engine" value="importa" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#7a5c8a;strokeWidth=2;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_main" target="p_engine">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p_e_render" value="importa" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#7a5c8a;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_main" target="p_render">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p_e_config" value="importa" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#7a5c8a;strokeWidth=2;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_main" target="p_config">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p_e_domain_main" value="importa" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#7a5c8a;strokeWidth=2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_main" target="p_domain">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="60" y="145" />
+              <mxPoint x="60" y="420" />
+              <mxPoint x="280" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_e_domain_render" value="importa" style="endArrow=open;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#b07d00;strokeWidth=2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_render" target="p_domain">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="325" />
+              <mxPoint x="450" y="495" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="p_nota_domain" value="&lt;b&gt;A domain/ le entran flechas y no le sale ninguna.&lt;/b&gt;&#10;Desde el paso 2 CartaRenderer lee Carta y Palo para saber qué&#10;dibujar, y main construye cartas para ponerlas en pantalla.&#10;Ninguna de las dos cosas es una grieta: la dependencia va en un&#10;solo sentido, hacia adentro. La grieta sería una flecha SALIENDO&#10;de domain/, y esa es la que hay que mirar en cada paso." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;verticalAlign=top;spacingTop=6;size=16;" vertex="1" parent="1">
+          <mxGeometry x="140" y="580" width="440" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p_nota_main" value="&lt;b&gt;Todas las flechas salen de main.ts, salvo una.&lt;/b&gt;&#10;adapters/render/ → domain/ es la excepción, y es la que la regla&#10;permite: el que dibuja necesita saber qué está dibujando.&#10;Lo que sigue sin pasar es engine/ ↔ adapters/: no se conocen,&#10;se encuentran arriba, en el pegamento." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;spacingLeft=8;verticalAlign=top;spacingTop=6;size=16;" vertex="1" parent="1">
+          <mxGeometry x="620" y="580" width="440" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p_nota_regla" value="&lt;b&gt;Este grafo NO es el de arquitectura.md.&lt;/b&gt;&#10;Allá la flecha significa &quot;PUEDE importar a&quot; (una regla, casi no&#10;cambia). Acá significa &quot;importa a, hoy&quot; (un hecho, cambia en&#10;cada paso). Las flechas de acá tienen que ser siempre un&#10;subconjunto de las de allá: si aparece una que la regla no&#10;permite, se rompió la arquitectura. Que falten es normal." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;verticalAlign=top;spacingTop=6;size=16;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="580" width="440" height="130" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram name="Clases" id="clases">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="c_titulo" value="Clases: qué hay adentro de cada paquete" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="500" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g_domain" value="domain/ — reglas y estado. No importa ninguna otra capa." style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=none;strokeColor=#82b366;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;fontColor=#5d8a48;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="600" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="g_engine" value="engine/ — orquestación y tiempo." style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=none;strokeColor=#6c8ebf;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;fontColor=#4a6b96;" vertex="1" parent="1">
+          <mxGeometry x="700" y="80" width="380" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="g_adapters" value="adapters/render/ — lo externo." style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=none;strokeColor=#d79b00;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;fontColor=#b07d00;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="80" width="340" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="g_main" value="main.ts — el pegamento." style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=none;strokeColor=#9673a6;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;fontColor=#7a5c8a;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="530" width="340" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="g_config" value="config/ — constantes." style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=none;strokeColor=#666666;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="680" width="340" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="carta" value="Carta" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="80" y="130" width="250" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="carta_f1" value="+ numero: Numero" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="carta">
+          <mxGeometry y="26" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="carta_f2" value="+ palo: Palo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="carta">
+          <mxGeometry y="52" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="carta_line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;html=1;strokeColor=#82b366;" vertex="1" parent="carta">
+          <mxGeometry y="78" width="250" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="carta_m1" value="+ valor: number" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="carta">
+          <mxGeometry y="86" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="carta_m2" value="+ esSotaDeOro: boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="carta">
+          <mxGeometry y="112" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="carta_m3" value="+ esIgualA(Carta): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="carta">
+          <mxGeometry y="138" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="carta_m4" value="+ toString(): string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="carta">
+          <mxGeometry y="164" width="250" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="baraja" value="Baraja" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="370" y="130" width="250" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="baraja_f1" value="+ cartas: readonly Carta[]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="baraja">
+          <mxGeometry y="26" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="baraja_line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;html=1;strokeColor=#82b366;" vertex="1" parent="baraja">
+          <mxGeometry y="52" width="250" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="baraja_m1" value="&lt;u&gt;+ completa(): Baraja&lt;/u&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="baraja">
+          <mxGeometry y="60" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="baraja_m2" value="+ cantidad: number" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="baraja">
+          <mxGeometry y="86" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="baraja_m3" value="+ valorTotal: number" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="baraja">
+          <mxGeometry y="112" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="baraja_m4" value="+ mezclada(azar: Azar): Baraja" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="baraja">
+          <mxGeometry y="138" width="250" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="azar" value="&lt;i&gt;&amp;laquo;type&amp;raquo;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Azar&lt;/b&gt;&lt;br&gt;() =&amp;gt; number" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="350" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="palo" value="&lt;i&gt;&amp;laquo;type&amp;raquo;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Palo&lt;/b&gt;&lt;br&gt;'oro' | 'copa' | 'espada' | 'basto'" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="350" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="numero" value="&lt;i&gt;&amp;laquo;type&amp;raquo;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Numero&lt;/b&gt;&lt;br&gt;1..9 | SOTA | CABALLO | REY" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="450" width="250" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gameloop" value="GameLoop" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="740" y="130" width="300" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="gl_f1" value="- corriendo: boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="gameloop">
+          <mxGeometry y="26" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="gl_line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;html=1;strokeColor=#6c8ebf;" vertex="1" parent="gameloop">
+          <mxGeometry y="52" width="300" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="gl_m1" value="+ arrancar(): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="gameloop">
+          <mxGeometry y="60" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="gl_m2" value="+ detener(): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="gameloop">
+          <mxGeometry y="86" width="300" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="planificador" value="&lt;i&gt;&amp;laquo;type&amp;raquo;&lt;/i&gt;&lt;br&gt;&lt;b&gt;PlanificadorDeFrames&lt;/b&gt;&lt;br&gt;(alLlegarElFrame) =&amp;gt; void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="280" width="300" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="frameclock" value="FrameClock" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="740" y="380" width="300" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="fc_f1" value="- tiempoDelFrameAnteriorMs: number | null" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="frameclock">
+          <mxGeometry y="26" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="fc_f2" value="- muestrasDeDeltaT: number[]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="frameclock">
+          <mxGeometry y="52" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="fc_line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;html=1;strokeColor=#6c8ebf;" vertex="1" parent="frameclock">
+          <mxGeometry y="78" width="300" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="fc_m1" value="+ avanzar(tiempoActualMs): Tick" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="frameclock">
+          <mxGeometry y="86" width="300" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tick" value="&lt;i&gt;&amp;laquo;type&amp;raquo;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Tick&lt;/b&gt;&lt;br&gt;deltaT: number · fps: number" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="530" width="300" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="renderer" value="CanvasRenderer" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="130" width="280" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_f1" value="- context: CanvasRenderingContext2D" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="renderer">
+          <mxGeometry y="26" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;html=1;strokeColor=#d79b00;" vertex="1" parent="renderer">
+          <mxGeometry y="52" width="280" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_m1" value="+ limpiar(): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="renderer">
+          <mxGeometry y="60" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_m2" value="+ dibujarDiagnostico(fps, deltaT): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="renderer">
+          <mxGeometry y="86" width="280" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cartarenderer" value="CartaRenderer" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="270" width="280" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="ctr_f1" value="- context: CanvasRenderingContext2D" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="cartarenderer">
+          <mxGeometry y="26" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ctr_f2" value="- estiloDeCarta: EstiloDeCarta" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="cartarenderer">
+          <mxGeometry y="52" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ctr_line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;html=1;strokeColor=#d79b00;" vertex="1" parent="cartarenderer">
+          <mxGeometry y="78" width="280" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="ctr_m1" value="+ dibujarFrente(carta, x, y): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="cartarenderer">
+          <mxGeometry y="86" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ctr_m2" value="+ dibujarDorso(x, y): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" vertex="1" parent="cartarenderer">
+          <mxGeometry y="112" width="280" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="estilodecarta" value="&lt;i&gt;&amp;laquo;type&amp;raquo;&lt;/i&gt;&lt;br&gt;&lt;b&gt;EstiloDeCarta&lt;/b&gt;&lt;br&gt;medidas · colores · fuente" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="430" width="280" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="main" value="&lt;i&gt;&amp;laquo;entrypoint&amp;raquo;&lt;/i&gt;&lt;br&gt;&lt;b&gt;main.ts&lt;/b&gt;&lt;br&gt;arrancarElJuego(): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="570" width="280" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="constantes" value="&lt;b&gt;constantes.ts&lt;/b&gt;&lt;br&gt;PANTALLA · CARTA · MESA · …" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="715" width="280" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_baraja_carta" value="contiene 48" style="endArrow=diamondThin;endFill=1;endSize=16;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#5d8a48;" edge="1" parent="1" source="carta" target="baraja">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_baraja_azar" value="recibe para mezclar" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;strokeColor=#5d8a48;" edge="1" parent="1" source="baraja" target="azar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_carta_palo" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;strokeColor=#5d8a48;" edge="1" parent="1" source="carta" target="palo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_carta_numero" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#5d8a48;" edge="1" parent="1" source="carta" target="numero">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_loop_clock" value="le pide la medición" style="endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#4a6b96;" edge="1" parent="1" source="gameloop" target="frameclock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_loop_plan" value="recibe inyectado" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;strokeColor=#4a6b96;" edge="1" parent="1" source="gameloop" target="planificador">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_clock_tick" value="devuelve" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;strokeColor=#4a6b96;" edge="1" parent="1" source="frameclock" target="tick">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_main_loop" value="arma" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#7a5c8a;" edge="1" parent="1" source="main" target="gameloop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_clock" value="arma" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#7a5c8a;" edge="1" parent="1" source="main" target="frameclock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_render" value="arma" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#7a5c8a;" edge="1" parent="1" source="main" target="renderer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1530" y="605" />
+              <mxPoint x="1530" y="186" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_main_cartarenderer" value="arma" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#7a5c8a;" edge="1" parent="1" source="main" target="cartarenderer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1500" y="605" />
+              <mxPoint x="1500" y="339" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_main_carta" value="construye las de muestra" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#7a5c8a;" edge="1" parent="1" source="main" target="carta">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="205" y="605" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_main_config" value="lee" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#7a5c8a;" edge="1" parent="1" source="main" target="constantes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_ctr_estilo" value="recibe inyectado" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#b07d00;" edge="1" parent="1" source="cartarenderer" target="estilodecarta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ctr_carta" value="lee qué dibujar" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#b07d00;" edge="1" parent="1" source="cartarenderer" target="carta">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1110" y="339" />
+              <mxPoint x="1110" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ctr_palo" value="elige la forma" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#b07d00;" edge="1" parent="1" source="cartarenderer" target="palo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="339" />
+              <mxPoint x="1090" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="nota_observaciones" value="&lt;b&gt;Nadie construye a nadie salvo main.&lt;/b&gt; Todas las flechas moradas salen del mismo&#10;lugar. Cada clase recibe sus dependencias por constructor, así que en un test&#10;se le puede pasar otra cosa.&#10;&#10;&lt;b&gt;CartaRenderer sí conoce Carta, CanvasRenderer no conoce Tick.&lt;/b&gt; No es una&#10;inconsistencia: son las dos mitades de la misma regla. adapters/ puede leer domain/,&#10;pero no engine/. Por eso uno recibe la Carta entera y el otro recibe fps y deltaT&#10;sueltos, aunque main los saque de un Tick.&#10;&#10;&lt;b&gt;Los dos renderers comparten el context y no se conocen entre sí.&lt;/b&gt; main obtiene el&#10;contexto del canvas una vez y se lo pasa a los dos. El orden de dibujo —fondo, cartas,&#10;diagnóstico— lo decide main, no ellos." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;verticalAlign=top;spacingTop=6;size=16;" vertex="1" parent="1">
+          <mxGeometry x="40" y="860" width="620" height="230" as="geometry" />
+        </mxCell>
+
+        <mxCell id="nota_notacion" value="&lt;b&gt;Cómo leer el diagrama&lt;/b&gt;&#10;◆——  rombo: composición. Las cartas son parte de la baraja.&#10;———▷ flecha llena: colaborador permanente (lo tiene como atributo).&#10;- - -▷ punteada: dependencia de paso (parámetro o uso puntual).&#10;&lt;u&gt;subrayado&lt;/u&gt;: método estático. &lt;code&gt;Baraja.completa()&lt;/code&gt; se llama sin tener una baraja.&#10;&amp;laquo;type&amp;raquo;: no es una clase, es un tipo de TypeScript. Se borra al compilar." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#f5f5f5;strokeColor=#666666;align=left;spacingLeft=8;verticalAlign=top;spacingTop=6;size=16;" vertex="1" parent="1">
+          <mxGeometry x="700" y="860" width="620" height="150" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram name="Un frame" id="frame-secuencia">
+    <mxGraphModel dx="1300" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="titulo" value="Secuencia: cómo pasa un frame" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="20" width="400" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lf_nav" value="requestAnimationFrame&#10;(el navegador)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="60" y="70" width="180" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_loop" value="GameLoop&#10;engine/" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="300" y="70" width="180" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_clock" value="FrameClock&#10;engine/" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="540" y="70" width="180" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_render" value="CanvasRenderer&#10;adapters/render/" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="780" y="70" width="180" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_cartas" value="CartaRenderer&#10;adapters/render/" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="70" width="180" height="520" as="geometry" />
+        </mxCell>
+
+        <mxCell id="msg1" value="pedirProximoFrame()" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="180" as="sourcePoint" />
+            <mxPoint x="150" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg2" value="llegó el frame (tiempoActualMs)" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;rounded=0;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="230" as="sourcePoint" />
+            <mxPoint x="390" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg3" value="avanzar(tiempoActualMs)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="290" as="sourcePoint" />
+            <mxPoint x="630" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg4" value="Tick { deltaT, fps }" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;rounded=0;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="630" y="340" as="sourcePoint" />
+            <mxPoint x="390" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg5a" value="alTick(tick) → limpiar()" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="400" as="sourcePoint" />
+            <mxPoint x="870" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg5b" value="dibujarFrente(carta, x, y) ×4  ·  dibujarDorso(x, y)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="450" as="sourcePoint" />
+            <mxPoint x="1110" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg5c" value="dibujarDiagnostico(fps, deltaT)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="500" as="sourcePoint" />
+            <mxPoint x="870" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg6" value="pedirProximoFrame()" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;strokeColor=#9673a6;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="555" as="sourcePoint" />
+            <mxPoint x="150" y="555" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="nota_lazo" value="&lt;b&gt;El lazo se cierra solo:&lt;/b&gt; cada frame pide el siguiente.&#10;&lt;code&gt;detener()&lt;/code&gt; corta la cadena." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;spacingLeft=8;verticalAlign=middle;size=14;" vertex="1" parent="1">
+          <mxGeometry x="60" y="620" width="380" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="nota_altick" value="&lt;b&gt;Las tres llamadas de dibujo no salen del loop: salen de &lt;code&gt;alTick&lt;/code&gt;&lt;/b&gt;, la función&#10;que &lt;code&gt;main&lt;/code&gt; armó y le inyectó. Ahí se decide el orden —fondo, cartas,&#10;diagnóstico— y ese orden importa: el diagnóstico va último para quedar encima.&#10;No vive en ningún renderer.&#10;&#10;Las cuatro cartas de muestra son andamio del paso 2: se van cuando la mesa se&#10;dibuje desde el &lt;code&gt;GameState&lt;/code&gt; (paso 3)." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;spacingLeft=8;verticalAlign=top;spacingTop=6;size=14;" vertex="1" parent="1">
+          <mxGeometry x="60" y="710" width="560" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="nota_inyeccion" value="&lt;b&gt;Lo importante es lo que NO aparece.&lt;/b&gt;&#10;&lt;code&gt;GameLoop&lt;/code&gt; no nombra a &lt;code&gt;requestAnimationFrame&lt;/code&gt; ni al canvas: recibe un&#10;&lt;code&gt;PlanificadorDeFrames&lt;/code&gt; y una función &lt;code&gt;alTick&lt;/code&gt;, y quién los llena lo decide &lt;code&gt;main&lt;/code&gt;.&#10;Por eso el test le pasa un planificador falso, dispara frames a mano&#10;y verifica el loop sin abrir un navegador." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;verticalAlign=middle;size=14;" vertex="1" parent="1">
+          <mxGeometry x="660" y="620" width="540" height="130" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -2,6 +2,10 @@
 
 Cómo se organiza el código: qué capas hay, qué puede depender de qué, y por qué.
 
+Este documento describe el **diseño**: lo que el código *debe* cumplir, y casi no cambia. Lo que
+existe hoy —qué paquetes, qué clases, qué importa a qué de verdad— está en el
+[UML del código](uml.md), que se actualiza con cada paso.
+
 ## Estado de las decisiones
 - **Decidido:** la división en capas y las reglas de dependencia de este documento. No dependen del motor.
 - **Decidido:** multijugador **local** en el alcance inicial; **online** queda como migración aditiva posterior (ver [Camino a multijugador online](#camino-a-multijugador-online)).
@@ -93,13 +97,16 @@ tests/
 
 ## Reglas de dependencia
 
-La flecha significa "puede importar a":
+La flecha significa "**puede** importar a" — es un permiso, no una descripción. Qué importa a qué
+hoy está en el [diagrama de paquetes](uml.md#paquetes-dónde-vive-cada-cosa), y sus flechas tienen
+que ser siempre un subconjunto de estas.
 
 ```mermaid
 graph TD
     main --> engine
     main --> adapters
     main --> config
+    main --> domain
     engine --> domain
     engine --> actions
     adapters --> domain
@@ -110,6 +117,7 @@ graph TD
 Leído como reglas:
 
 - **`domain/` no importa ninguna otra capa.** Es el fondo de la pila. Si necesita algo de arriba, la responsabilidad está mal ubicada.
+- **`main` importa `domain/` porque es quien construye.** Es el *composition root*: alguien tiene que crear la baraja inicial y el `GameState` para inyectárselos al resto, y ese alguien es el pegamento. Construir objetos de dominio no es lo mismo que tener reglas: en `main` no va ni una.
 - **`adapters/` puede leer `domain/`** (el renderer necesita saber qué dibujar), pero **`domain/` nunca importa `adapters/`**. La dependencia va en un solo sentido.
 - **Nadie importa `main`.**
 - Si dos archivos se importan mutuamente, hay una responsabilidad mal ubicada — no se resuelve con un import diferido.
