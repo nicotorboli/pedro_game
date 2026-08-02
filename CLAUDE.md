@@ -28,6 +28,28 @@ Funciona en TypeScript porque las declaraciones de funciones se izan, los tipos 
 Las capas y las reglas de dependencia están en [docs/arquitectura.md](docs/arquitectura.md).
 La regla que manda: **`domain/` no importa ninguna otra capa**, y todo apunta hacia adentro.
 
+Ese documento describe el **diseño** y casi no cambia. Lo que existe hoy está en el
+[UML del código](docs/uml.md): paquetes, clases y la secuencia de un frame.
+
+## El UML se actualiza con el código, en el mismo commit
+
+Si un paso **agrega una clase, cambia una firma pública o crea un import entre paquetes**,
+hay que tocar **los dos** archivos del UML antes de commitear:
+
+- `docs/uml.md` — los tres diagramas mermaid, que es lo que se lee en GitHub.
+- `docs/uml.drawio` — las tres páginas equivalentes. Validar que siga siendo XML válido.
+
+**Son dos archivos que dicen lo mismo, así que se desincronizan solos.** Y como `uml.md`
+describe el código y no el diseño, uno que quedó viejo deja de ser confiable: no sirve ni
+para leer el proyecto ni para entregar.
+
+Si el paso solo cambió el cuerpo de un método, no hay nada que tocar.
+
+**Ojo con no duplicar:** el grafo de dependencias de `arquitectura.md` significa "puede
+importar a" (regla) y el de paquetes de `uml.md` significa "importa a, hoy" (hecho). No son
+el mismo dato y no se copian entre sí; las flechas del segundo tienen que ser siempre un
+subconjunto de las del primero.
+
 ## Cómo se avanza
 
 Un paso del [plan de implementación](docs/plan_implementacion.md) = un objetivo = un commit,
