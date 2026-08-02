@@ -31,3 +31,32 @@ export const ESTILO_DE_DIAGNOSTICO = {
   margen: 16,
   altoDeLinea: 22,
 } as const;
+
+/**
+ * El arte placeholder de la baraja: medidas y colores, nada de formas.
+ *
+ * Las formas viven en `adapters/render/carta_renderer.ts`. Acá están los
+ * números que se van a querer tocar mirando la pantalla.
+ */
+export const CARTA = {
+  ancho: 120,
+  alto: 180,
+  radioDeEsquina: 10,
+  grosorDelBorde: 2,
+  margen: 12,
+  fuenteDelNumero: 'bold 26px serif',
+  colorDelFrente: '#f4ecd8',
+  colorDelBorde: '#2b2b2b',
+  colorDelDorso: '#8b1a1a',
+  colorDelDibujoDelDorso: '#f4ecd8',
+  coloresPorPalo: {
+    oro: '#c8991b',
+    copa: '#b03030',
+    espada: '#2f5c9e',
+    basto: '#4a7c3f',
+  },
+} as const;
+
+export const MESA = {
+  separacionEntreCartas: 24,
+} as const;
