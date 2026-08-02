@@ -20,6 +20,11 @@ export class Baraja {
     return new Baraja(cartas);
   }
 
+  /** Una baraja con estas cartas, en este orden. Para armar mazos parciales. */
+  static desde(cartas: readonly Carta[]): Baraja {
+    return new Baraja(cartas);
+  }
+
   get cantidad(): number {
     return this.cartas.length;
   }
@@ -39,6 +44,27 @@ export class Baraja {
 
     return new Baraja(cartasMezcladas);
   }
+
+  /**
+   * Saca `cantidad` cartas de arriba.
+   *
+   * Devuelve las que salieron y la baraja que quedó, en vez de mutar: la de
+   * antes le sigue sirviendo a quien la tuviera. El que reparte se queda con
+   * el `resto` y sigue tomando de ahí.
+   */
+  tomar(cantidad: number): TomaDeCartas {
+    if (cantidad < 0) {
+      throw new RangeError(`No se pueden tomar ${cantidad} cartas`);
+    }
+    if (cantidad > this.cantidad) {
+      throw new RangeError(`Se piden ${cantidad} cartas y la baraja tiene ${this.cantidad}`);
+    }
+
+    return {
+      tomadas: this.cartas.slice(0, cantidad),
+      resto: new Baraja(this.cartas.slice(cantidad)),
+    };
+  }
 }
 
 function intercambiar(cartas: Carta[], unaPosicion: number, otraPosicion: number): void {
@@ -51,3 +77,9 @@ function intercambiar(cartas: Carta[], unaPosicion: number, otraPosicion: number
   cartas[unaPosicion] = otraCarta;
   cartas[otraPosicion] = unaCarta;
 }
+
+/** Lo que deja un `tomar()`: las cartas que salieron y la baraja que quedó. */
+export type TomaDeCartas = {
+  readonly tomadas: readonly Carta[];
+  readonly resto: Baraja;
+};

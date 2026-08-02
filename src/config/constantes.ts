@@ -39,12 +39,12 @@ export const ESTILO_DE_DIAGNOSTICO = {
  * números que se van a querer tocar mirando la pantalla.
  */
 export const CARTA = {
-  ancho: 120,
-  alto: 180,
-  radioDeEsquina: 10,
+  ancho: 92,
+  alto: 138,
+  radioDeEsquina: 8,
   grosorDelBorde: 2,
-  margen: 12,
-  fuenteDelNumero: 'bold 26px serif',
+  margen: 9,
+  fuenteDelNumero: 'bold 20px serif',
   colorDelFrente: '#f4ecd8',
   colorDelBorde: '#2b2b2b',
   colorDelDorso: '#8b1a1a',
@@ -57,6 +57,19 @@ export const CARTA = {
   },
 } as const;
 
+/**
+ * Cómo se acomoda la mesa.
+ *
+ * `separacionDelBorde` es lo que queda entre el borde del canvas y las manos
+ * de arriba y de abajo; con eso y el alto de la carta salen las tres filas.
+ */
 export const MESA = {
-  separacionEntreCartas: 24,
+  separacionEntreCartas: 18,
+  separacionDelBorde: 30,
+} as const;
+
+/** El reparto inicial de una ronda. Multijugador local: hoy dos, hasta cuatro. */
+export const REPARTO = {
+  cantidadDeJugadores: 2,
+  cartasPorJugador: 4,
 } as const;

@@ -79,6 +79,33 @@ describe('Baraja', () => {
 
     expect(nombresDe(mezclada.cartas)).not.toEqual(nombresDe(Baraja.completa().cartas));
   });
+
+  it('test_tomar_saca_las_cartas_de_arriba', () => {
+    const baraja = Baraja.completa();
+
+    const toma = baraja.tomar(3);
+
+    expect(nombresDe(toma.tomadas)).toEqual(nombresDe(baraja.cartas.slice(0, 3)));
+  });
+
+  it('test_tomar_deja_el_resto_sin_las_tomadas', () => {
+    const toma = Baraja.completa().tomar(3);
+
+    expect(toma.resto.cantidad).toBe(CARTAS_DE_LA_BARAJA - 3);
+    expect(nombresDe(toma.resto.cartas)).not.toContain(nombresDe(toma.tomadas)[0]);
+  });
+
+  it('test_tomar_no_modifica_la_baraja_original', () => {
+    const original = Baraja.completa();
+
+    original.tomar(10);
+
+    expect(original.cantidad).toBe(CARTAS_DE_LA_BARAJA);
+  });
+
+  it('test_tomar_mas_cartas_de_las_que_hay_falla', () => {
+    expect(() => Baraja.completa().tomar(CARTAS_DE_LA_BARAJA + 1)).toThrow(RangeError);
+  });
 });
 
 /**

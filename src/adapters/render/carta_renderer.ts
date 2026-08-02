@@ -18,6 +18,15 @@ export class CartaRenderer {
     private readonly estiloDeCarta: EstiloDeCarta,
   ) {}
 
+  /** Cuánto ocupa una carta. Lo pregunta quien acomoda la mesa. */
+  get ancho(): number {
+    return this.estiloDeCarta.ancho;
+  }
+
+  get alto(): number {
+    return this.estiloDeCarta.alto;
+  }
+
   dibujarFrente(carta: Carta, x: number, y: number): void {
     const colorDelPalo = this.estiloDeCarta.coloresPorPalo[carta.palo];
 
