@@ -19,9 +19,12 @@ import type { Jugador, JugadorId } from './jugador';
 export class VistaDeLaMesa {
   private constructor(
     readonly jugadorQueMira: JugadorId,
+    readonly turnoDe: JugadorId,
     readonly manos: readonly ManoVisible[],
     readonly cartasEnElMazo: number,
     readonly cartaDeArribaDelPozo: Carta | undefined,
+    readonly hayCartaRobada: boolean,
+    readonly cartaRobada: CartaVisible,
   ) {}
 
   static para(gameState: GameState, jugadorQueMira: JugadorId): VistaDeLaMesa {
@@ -29,11 +32,37 @@ export class VistaDeLaMesa {
 
     return new VistaDeLaMesa(
       jugadorQueMira,
+      gameState.turnoDe,
       manos,
       gameState.mazo.cantidad,
       gameState.cartaDeArribaDelPozo,
+      gameState.cartaRobada !== undefined,
+      censurarLaCartaRobada(gameState, jugadorQueMira),
     );
   }
+
+  get esElTurnoDelQueMira(): boolean {
+    return this.turnoDe === this.jugadorQueMira;
+  }
+}
+
+/**
+ * La carta robada la ve solo quien la robó.
+ *
+ * Es la mitad que le falta al paso: robar del pozo te muestra la carta antes
+ * —está en `cartaDeArribaDelPozo`, a la vista de todos—, y robar del mazo no,
+ * porque del mazo la vista solo publica **cuántas** cartas quedan. Que después
+ * de robarla la veas es correcto; que la vea el rival, no.
+ *
+ * Por eso `hayCartaRobada` va aparte: que alguien tenga una carta en la mano
+ * es público (se ve que robó), *cuál* es no lo es. Mismo criterio que el mazo,
+ * donde se publica la cantidad y no las cartas. Sin esa distinción, el
+ * renderer no puede diferenciar "no robó nada" de "robó algo que no puedo ver".
+ */
+function censurarLaCartaRobada(gameState: GameState, jugadorQueMira: JugadorId): CartaVisible {
+  if (gameState.turnoDe !== jugadorQueMira) return undefined;
+
+  return gameState.cartaRobada;
 }
 
 /**

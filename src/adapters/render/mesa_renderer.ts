@@ -1,8 +1,13 @@
 import type { CartaVisible, ManoVisible, VistaDeLaMesa } from '../../domain/vista_de_la_mesa';
 import type { CartaRenderer } from './carta_renderer';
 
-/** Cuántas cartas hay en la fila del centro: el mazo y el pozo. */
-const PILAS_DEL_CENTRO = 2;
+/**
+ * Lugares de la fila del centro: el mazo, el pozo y la carta robada.
+ *
+ * Son tres siempre, aunque todavía no se haya robado nada. Si la fila creciera
+ * al robar, el mazo y el pozo se correrían de lugar en el medio del turno.
+ */
+const LUGARES_DEL_CENTRO = 3;
 
 /**
  * Acomoda la mesa en tres filas: la mano del rival arriba, el mazo y el pozo
@@ -56,22 +61,38 @@ export class MesaRenderer {
     this.cartaRenderer.dibujarFrente(carta, x, y);
   }
 
-  /** El mazo central boca abajo y, al lado, la carta de arriba del pozo. */
+  /** El mazo boca abajo, la carta de arriba del pozo, y la robada si hay. */
   private dibujarPilasDelCentro(
     vista: VistaDeLaMesa,
     anchoDeLaPantalla: number,
     y: number,
   ): void {
-    const izquierda = this.izquierdaDeLaFila(PILAS_DEL_CENTRO, anchoDeLaPantalla);
+    const izquierda = this.izquierdaDeLaFila(LUGARES_DEL_CENTRO, anchoDeLaPantalla);
 
-    if (vista.cartasEnElMazo > 0) {
-      this.cartaRenderer.dibujarDorso(izquierda, y);
+    this.dibujarPila(vista.cartasEnElMazo > 0, undefined, izquierda, y);
+    this.dibujarPila(
+      vista.cartaDeArribaDelPozo !== undefined,
+      vista.cartaDeArribaDelPozo,
+      izquierda + this.paso,
+      y,
+    );
+    this.dibujarPila(vista.hayCartaRobada, vista.cartaRobada, izquierda + this.paso * 2, y);
+  }
+
+  /**
+   * Un lugar del centro, con sus tres estados posibles.
+   *
+   * En una mano, `undefined` quiere decir "carta tapada". Acá no alcanza con
+   * eso: hay que distinguir el lugar que está vacío del que tiene una carta
+   * que no puedo ver. Por eso `hayCarta` viene aparte de la carta.
+   */
+  private dibujarPila(hayCarta: boolean, carta: CartaVisible, x: number, y: number): void {
+    if (!hayCarta) {
+      this.cartaRenderer.dibujarLugarVacio(x, y);
+      return;
     }
 
-    const cartaDelPozo = vista.cartaDeArribaDelPozo;
-    if (cartaDelPozo === undefined) return;
-
-    this.cartaRenderer.dibujarFrente(cartaDelPozo, izquierda + this.paso, y);
+    this.dibujarCartaVisible(carta, x, y);
   }
 
   private izquierdaDeLaFila(cantidadDeCartas: number, anchoDeLaPantalla: number): number {

@@ -40,6 +40,27 @@ export class CartaRenderer {
     this.dibujarTramaDelDorso(x, y);
   }
 
+  /**
+   * El contorno de un lugar de la mesa que existe pero está vacío.
+   *
+   * Sin esto, un hueco en la fila del centro se lee como un error de dibujo en
+   * vez de como "acá va a ir la carta que robes".
+   */
+  dibujarLugarVacio(x: number, y: number): void {
+    const { ancho, alto, radioDeEsquina, grosorDelBorde, colorDelLugarVacio } = this.estiloDeCarta;
+
+    this.context.save();
+
+    this.context.beginPath();
+    this.context.roundRect(x, y, ancho, alto, radioDeEsquina);
+    this.context.setLineDash([8, 6]);
+    this.context.lineWidth = grosorDelBorde;
+    this.context.strokeStyle = colorDelLugarVacio;
+    this.context.stroke();
+
+    this.context.restore();
+  }
+
   private dibujarMarco(x: number, y: number, colorDeRelleno: string): void {
     const { ancho, alto, radioDeEsquina, grosorDelBorde, colorDelBorde } = this.estiloDeCarta;
 
@@ -218,5 +239,6 @@ export type EstiloDeCarta = {
   readonly colorDelBorde: string;
   readonly colorDelDorso: string;
   readonly colorDelDibujoDelDorso: string;
+  readonly colorDelLugarVacio: string;
   readonly coloresPorPalo: Readonly<Record<Palo, string>>;
 };

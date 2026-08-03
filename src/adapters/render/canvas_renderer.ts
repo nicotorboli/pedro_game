@@ -11,6 +11,7 @@ export class CanvasRenderer {
     private readonly context: CanvasRenderingContext2D,
     private readonly colorDeFondo: string,
     private readonly estiloDeDiagnostico: EstiloDeDiagnostico,
+    private readonly estiloDelMensaje: EstiloDelMensaje,
   ) {}
 
   limpiar(): void {
@@ -20,11 +21,24 @@ export class CanvasRenderer {
     this.context.fillRect(0, 0, width, height);
   }
 
+  /** Un renglón de texto centrado arriba: de quién es el turno y qué teclas usar. */
+  dibujarMensaje(texto: string): void {
+    const { color, fuente, margen } = this.estiloDelMensaje;
+
+    this.context.fillStyle = color;
+    this.context.font = fuente;
+    this.context.textAlign = 'center';
+    this.context.textBaseline = 'top';
+
+    this.context.fillText(texto, this.context.canvas.width / 2, margen);
+  }
+
   dibujarDiagnostico(fps: number, deltaT: number): void {
     const { color, fuente, margen, altoDeLinea } = this.estiloDeDiagnostico;
 
     this.context.fillStyle = color;
     this.context.font = fuente;
+    this.context.textAlign = 'left';
     this.context.textBaseline = 'top';
 
     this.context.fillText(`FPS      ${fps.toFixed(1)}`, margen, margen);
@@ -37,4 +51,10 @@ export type EstiloDeDiagnostico = {
   readonly fuente: string;
   readonly margen: number;
   readonly altoDeLinea: number;
+};
+
+export type EstiloDelMensaje = {
+  readonly color: string;
+  readonly fuente: string;
+  readonly margen: number;
 };

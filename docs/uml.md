@@ -41,23 +41,28 @@ Cada caja es una carpeta de `src/`. Cada flecha es un `import` que **existe hoy*
 ```mermaid
 graph TD
     main["<b>main.ts</b><br/>arrancarElJuego"]
-    engine["<b>engine/</b><br/>FrameClock · GameLoop"]
+    engine["<b>engine/</b><br/>FrameClock · GameLoop · step"]
     render["<b>adapters/render/</b><br/>CanvasRenderer · CartaRenderer<br/>MesaRenderer"]
+    input["<b>adapters/input/</b><br/>Teclado"]
     config["<b>config/</b><br/>constantes"]
-    domain["<b>domain/</b><br/>Carta · Baraja · Palo · Azar<br/>Jugador · GameState · VistaDeLaMesa"]
+    domain["<b>domain/</b><br/>Carta · Baraja · Palo · Azar · Jugador<br/>GameState · VistaDeLaMesa · JugadaInvalida"]
+    actions["<b>actions/</b><br/>Accion · JugadorId"]
 
-    actions["<b>actions/</b><br/><i>vacío</i>"]
-    input["<b>adapters/input/</b><br/><i>vacío</i>"]
     audio["<b>adapters/audio/</b><br/><i>vacío</i>"]
 
     main --> engine
     main --> render
+    main --> input
     main --> config
     main --> domain
+    engine --> domain
+    engine --> actions
     render --> domain
+    input --> actions
+    domain --> actions
 
     classDef vacio stroke-dasharray:6 4,color:#888,fill:none
-    class actions,input,audio vacio
+    class audio vacio
 ```
 
 ### Qué se lee acá
@@ -71,13 +76,16 @@ grieta sería una flecha saliendo de `domain/`, y esa es la que hay que mirar en
 estado en vez de datos inventados; desde el paso 4 dibuja una **vista censurada** de ese estado. El
 renderer no recibe el `GameState`, así que no puede filtrar mal lo que nunca le llegó.
 
-**Todas las flechas salen de `main.ts`, salvo una.** `adapters/render/` → `domain/` es la excepción,
-y es la que la regla permite: el que dibuja necesita saber qué está dibujando. Lo que sigue sin
-pasar es `engine/` ↔ `adapters/`: no se conocen, se encuentran arriba, en el pegamento.
+**`actions/` es el fondo de la pila, más abajo que `domain/`.** Le apuntan `domain/`, `engine/` y
+`adapters/input/`, y no le sale ninguna flecha. Tuvo una consecuencia concreta: `JugadorId` tuvo que
+mudarse de `domain/` a `actions/`, porque una Acción tiene que decir de quién es y `actions/` no
+puede importar `domain/`. Es vocabulario compartido, y su lugar es abajo de todo.
 
-**Tres carpetas vacías.** `actions/` espera al paso 5 (el vocabulario de Acciones), `adapters/input/`
-al 5 también, `adapters/audio/` al 15. Están creadas de entrada para que cada archivo nuevo tenga
-adónde ir sin discutir dónde va.
+**`engine/` y `adapters/` siguen sin conocerse.** El `step` está en `engine/` y el `Teclado` en
+`adapters/input/`; se encuentran arriba, en `main`, que le pasa al primero lo que produce el
+segundo. Ninguno de los dos nombra al otro.
+
+**Queda una sola carpeta vacía**, `adapters/audio/`, que espera al paso 15.
 
 ### Este grafo no es el de arquitectura.md
 
@@ -139,8 +147,28 @@ classDiagram
         +readonly Jugador[] jugadores
         +Baraja mazo
         +readonly Carta[] pozo
+        +JugadorId turnoDe
+        +Carta cartaRobada
         +repartir(Baraja, Reparto)$ GameState
         +Carta cartaDeArribaDelPozo
+        +aplicar(Accion) GameState
+    }
+
+    class Accion {
+        <<type>>
+        +JugadorId jugadorId
+        +TipoDeAccion tipo
+    }
+
+    class TipoDeAccion {
+        <<type>>
+        robar_del_mazo | robar_del_pozo
+        descartar
+    }
+
+    class JugadaInvalida {
+        <<error>>
+        las reglas no la permiten ahora
     }
 
     class Reparto {
@@ -151,9 +179,12 @@ classDiagram
 
     class VistaDeLaMesa {
         +JugadorId jugadorQueMira
+        +JugadorId turnoDe
         +readonly ManoVisible[] manos
         +number cartasEnElMazo
         +Carta cartaDeArribaDelPozo
+        +boolean hayCartaRobada
+        +CartaVisible cartaRobada
         +para(GameState, JugadorId)$ VistaDeLaMesa
     }
 
@@ -199,6 +230,18 @@ classDiagram
         -boolean corriendo
         +arrancar() void
         +detener() void
+    }
+
+    class step {
+        <<function>>
+        step(GameState, Accion[]) GameState
+    }
+
+    class Teclado {
+        -MapeoDeTeclas[] mapeosPorJugador
+        -Accion[] accionesDelFrame
+        +registrar(tecla) void
+        +drenar() readonly Accion[]
     }
 
     class PlanificadorDeFrames {
@@ -247,9 +290,17 @@ classDiagram
     GameState ..> Reparto : recibe las medidas
     Jugador o-- "4" Carta : la mano
 
+    GameState ..> Accion : la aplica si las reglas la permiten
+    GameState ..> JugadaInvalida : lanza si no
+    Accion ..> TipoDeAccion
+
     VistaDeLaMesa ..> GameState : censura
     VistaDeLaMesa o-- ManoVisible : una por jugador
     ManoVisible o-- CartaVisible : una por posición
+
+    step ..> GameState : lo hace avanzar
+    step ..> JugadaInvalida : la ignora, el resto explota
+    Teclado ..> Accion : traduce teclas a
 
     GameLoop --> FrameClock : le pide la medición
     GameLoop ..> PlanificadorDeFrames : recibe inyectado
@@ -266,9 +317,11 @@ classDiagram
     main ..> CanvasRenderer : arma
     main ..> MesaRenderer : arma
     main ..> CartaRenderer : arma
+    main ..> Teclado : arma y le engancha el keydown
     main ..> Baraja : mezcla
     main ..> GameState : reparte la ronda
-    main ..> VistaDeLaMesa : la arma para el jugador propio
+    main ..> step : lo llama cada frame
+    main ..> VistaDeLaMesa : la arma para el del turno
 ```
 
 ### Cómo leer el diagrama
@@ -313,6 +366,16 @@ Esa misma flecha es la que después alimenta al bot (paso 17, recibe la vista y 
 hacer trampa) y al servidor (paso 18, manda la vista y no el estado). El DTO de red va a derivar de
 `VistaDeLaMesa`, no de `GameState`.
 
+**`Teclado` y `step` no se conocen, y ninguno de los dos conoce al otro extremo.** `Teclado` produce
+`Accion` y no sabe qué hace el juego con ellas; `step` consume `Accion` y no sabe de dónde salieron.
+Se tocan solo a través del tipo `Accion`, que vive más abajo que los dos. Por eso agregar un bot o
+la red no es un cambio de arquitectura: es otra cosa que produce `Accion`.
+
+**`JugadaInvalida` tiene dos flechas y ese es el punto.** `GameState` la lanza; `step` la atrapa
+—solo a ella— y sigue. Una tecla apretada fuera de turno no puede tirar la partida abajo, pero un
+`TypeError` sí tiene que explotar. Si `step` atrapara `Error` a secas, escondería el segundo junto
+con el primero.
+
 ---
 
 ## Secuencia: cómo pasa un frame
@@ -327,21 +390,23 @@ sequenceDiagram
     participant Loop as GameLoop
     participant Clock as FrameClock
     participant AlTick as alTick (la arma main)
-    participant Canvas as CanvasRenderer
+    participant Teclas as Teclado
+    participant Step as step
+    participant Vista as VistaDeLaMesa
     participant Mesa as MesaRenderer
-    participant Cartas as CartaRenderer
 
     Loop->>Navegador: pedirProximoFrame()
     Navegador-->>Loop: llegó el frame (tiempoActualMs)
     Loop->>Clock: avanzar(tiempoActualMs)
     Clock-->>Loop: Tick { deltaT, fps }
     Loop->>AlTick: alTick(tick)
-    AlTick->>Canvas: limpiar()
-    AlTick->>Mesa: dibujar(vistaDeLaMesa, ancho, alto)
-    Mesa->>Cartas: dibujarFrente(carta, x, y) ×2 (las que conozco)
-    Mesa->>Cartas: dibujarDorso(x, y) ×7 (las tapadas y el mazo)
-    Mesa->>Cartas: dibujarFrente(cartaDelPozo, x, y)
-    AlTick->>Canvas: dibujarDiagnostico(fps, deltaT)
+    AlTick->>Teclas: drenar()
+    Teclas-->>AlTick: [Accion, …] (y queda vacío)
+    AlTick->>Step: step(gameState, acciones)
+    Step-->>AlTick: gameState nuevo
+    AlTick->>Vista: para(gameState, gameState.turnoDe)
+    Vista-->>AlTick: la mesa ya censurada
+    AlTick->>Mesa: dibujar(vista, ancho, alto)
     Loop->>Navegador: pedirProximoFrame()
 ```
 
@@ -351,19 +416,30 @@ El lazo se cierra solo: cada frame pide el siguiente. `detener()` corta la caden
 participante porque es donde se decide el orden de dibujo: fondo, mesa, diagnóstico. Ese orden
 importa —el diagnóstico se dibuja último para que quede encima— y no vive en ningún renderer.
 
-**El `gameState` se reparte una sola vez, antes de arrancar el loop, y la vista se arma ahí mismo.**
-No aparecen en el diagrama porque durante el frame no pasa nada con ellos: se dibujan y nada más.
-Cuando existan las jugadas (paso 5), acá va a aparecer el `step(estado, acciones, deltaT)` que
-devuelve el estado siguiente — y con él, la vista se va a tener que rearmar en cada frame.
+**Ahora el frame tiene las tres partes de siempre: entrada, lógica, salida.** `drenar()` junta lo
+que pidió el jugador, `step` lo convierte en un estado nuevo, y recién ahí se dibuja. El estado se
+reparte una sola vez, al arrancar; de ahí en más cada frame lo reemplaza por el siguiente.
+
+**`drenar()` devuelve y vacía en la misma llamada.** No es un detalle: las teclas llegan cuando el
+navegador quiere y el juego las consume una vez por frame. Si la cola no se vaciara, un solo toque
+de `M` se aplicaría en todos los frames siguientes y robaría el mazo entero en un segundo.
+
+**La vista se rearma en cada frame, para el jugador del turno.** Por eso al descartar las manos se
+dan vuelta solas: no hay código de presentación que lo maneje, es el censurado haciendo su trabajo
+sobre un `jugadorQueMira` distinto.
+
+Todavía falta el `deltaT` en la firma de `step`: nada de lo que hace depende del tiempo hasta las
+animaciones del paso 14. Agregarlo ahora sería un parámetro sin usar — el compilador, con
+`noUnusedParameters`, no lo dejaría pasar.
 
 **Lo importante es lo que *no* aparece:** `GameLoop` no nombra a `requestAnimationFrame` ni al
 canvas. Recibe un `PlanificadorDeFrames` y una función `alTick`, y quién los llena lo decide `main`.
 Por eso el test le pasa un planificador falso, dispara frames a mano y verifica el loop sin abrir
 un navegador.
 
-De las diez cartas de la mesa se ven tres: las dos que el jugador conoce de su mano y la de arriba
-del pozo. Las otras siete —sus dos tapadas, las cuatro del rival y el mazo— salen por
-`dibujarDorso`, y las del rival ni siquiera llegaron al renderer.
+Se ven tres cartas: las dos que el jugador conoce de su mano y la de arriba del pozo — más la que
+haya robado, si robó. El resto sale por `dibujarDorso`, y las del rival ni siquiera llegaron al
+renderer.
 
 ---
 

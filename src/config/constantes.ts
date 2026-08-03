@@ -49,6 +49,7 @@ export const CARTA = {
   colorDelBorde: '#2b2b2b',
   colorDelDorso: '#8b1a1a',
   colorDelDibujoDelDorso: '#f4ecd8',
+  colorDelLugarVacio: '#3a3a3a',
   coloresPorPalo: {
     oro: '#c8991b',
     copa: '#b03030',
@@ -76,10 +77,25 @@ export const REPARTO = {
 } as const;
 
 /**
- * Quién está sentado frente a la pantalla.
+ * Los controles de cada jugador. **La posición en la lista es el `JugadorId`.**
  *
- * Es lo único que decide qué vista se dibuja. Con multijugador local por
- * turnos esto va a cambiar entre jugadas; con online, cada cliente tiene el
- * suyo. Hoy es fijo.
+ * Dos sets de teclas en el mismo teclado son el multijugador local completo:
+ * el jugador 2 no necesita nada nuevo del dominio, solo otra fuente de
+ * Acciones. Es exactamente lo que promete `docs/arquitectura.md`.
  */
-export const JUGADOR_PROPIO = 0;
+export const CONTROLES_POR_JUGADOR = [
+  {
+    teclas: { m: 'robar_del_mazo', p: 'robar_del_pozo', d: 'descartar' },
+    ayuda: 'M mazo · P pozo · D descartar',
+  },
+  {
+    teclas: { q: 'robar_del_mazo', w: 'robar_del_pozo', e: 'descartar' },
+    ayuda: 'Q mazo · W pozo · E descartar',
+  },
+] as const;
+
+export const ESTILO_DEL_MENSAJE = {
+  color: '#e8e0c8',
+  fuente: '18px monospace',
+  margen: 16,
+} as const;

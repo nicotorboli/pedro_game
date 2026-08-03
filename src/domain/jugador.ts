@@ -1,3 +1,4 @@
+import type { JugadorId } from '../actions/jugador_id';
 import type { Carta } from './carta';
 
 /**
@@ -25,10 +26,4 @@ export class Jugador {
   }
 }
 
-/**
- * Identifica al jugador dentro de la partida.
- *
- * Es el mismo id que va a viajar dentro de cada Acción, así que el dominio
- * puede atribuir una jugada sin preguntar de qué teclado, red o bot salió.
- */
-export type JugadorId = number;
+export type { JugadorId };
